@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ClinicCare - Tra cứu và quản lý lịch hẹn.">
+  <title>ClinicCare | Quản lý lịch hẹn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ClinicCare trang chủ"><span class="brand-mark">+</span><span>Clinic<span class="brand-accent">Care</span></span></a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="index.html">Đặt lịch khám</a>
+        <a class="nav-link active" href="admin.html">Quản lý lịch hẹn</a>
+        <a class="nav-link" href="bt38.html">Bài tập đã làm</a>
+      </nav>
+      <a class="header-cta" href="index.html">Tạo lịch hẹn <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="admin-heading-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> CLINICCARE ADMIN PORTAL</div>
+          <h1>Quản lý lịch hẹn</h1>
+          <p class="admin-subtitle">Tra cứu, theo dõi và cập nhật trạng thái các lịch khám đã được lưu.</p>
+        </div>
+        <a class="button button-primary" href="index.html">+ Tạo lịch hẹn mới</a>
+      </div>
+
+      <section class="stats-grid" aria-label="Thống kê lịch hẹn">
+        <article class="stat-card"><span class="stat-label">Tổng lịch hẹn</span><strong id="totalCount">0</strong><span class="stat-foot">Tất cả lịch đã lưu</span></article>
+        <article class="stat-card stat-pending"><span class="stat-label">Chờ xác nhận</span><strong id="pendingCount">0</strong><span class="stat-foot">Cần được xử lý</span></article>
+        <article class="stat-card stat-confirmed"><span class="stat-label">Đã xác nhận</span><strong id="confirmedCount">0</strong><span class="stat-foot">Lịch đã xác nhận</span></article>
+        <article class="stat-card stat-cancelled"><span class="stat-label">Đã hủy</span><strong id="cancelledCount">0</strong><span class="stat-foot">Lịch đã hủy</span></article>
+      </section>
+
+      <section class="table-card">
+        <div class="table-card-heading">
+          <div><span class="section-kicker">APPOINTMENT DATABASE</span><h2>Danh sách lịch hẹn</h2></div>
+          <span class="live-indicator"><i></i> Dữ liệu trên thiết bị</span>
+        </div>
+        <div class="table-toolbar">
+          <label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="Tìm theo số điện thoại hoặc mã lịch hẹn..." autocomplete="off"><span class="sr-only">Tìm lịch hẹn theo số điện thoại hoặc mã lịch hẹn</span></label>
+          <label class="sort-control" for="sortOrder"><span>Sắp xếp ngày khám</span>
+            <select id="sortOrder"><option value="asc">Tăng dần ↑</option><option value="desc">Giảm dần ↓</option></select>
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table class="appointments-table">
+            <thead><tr>
+              <th scope="col">Mã lịch hẹn</th><th scope="col">Họ tên</th><th scope="col">Số điện thoại</th><th scope="col">Khoa</th><th scope="col">Ngày giờ khám</th><th scope="col">Trạng thái</th>
+            </tr></thead>
+            <tbody id="appointmentRows"><tr class="empty-row"><td colspan="6">Đang tải dữ liệu...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">Hiển thị 0 lịch hẹn</span><span>Trạng thái được cập nhật trực tiếp vào LocalStorage.</span></div>
+      </section>
+      <p class="admin-feedback" id="adminFeedback" role="status" aria-live="polite"></p>
+      <div class="admin-note"><span aria-hidden="true">ⓘ</span><p><strong>Lưu ý:</strong> dữ liệu LocalStorage chỉ tồn tại trên trình duyệt và thiết bị đang sử dụng. Khi triển khai website tĩnh, dữ liệu giữa các máy khác nhau không tự đồng bộ.</p></div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">+</span><span>Clinic<span class="brand-accent">Care</span></span></a><p>© 2026 ClinicCare · Bài thực hành Lập trình Web</p><a href="bt38.html">Trang bài tập <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
